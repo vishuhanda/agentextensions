@@ -1,0 +1,75 @@
+{
+  "name": "zephyr-agent",
+  "displayName": "Zephyr Scale Agent",
+  "description": "A Copilot chat participant for managing Zephyr Scale test cases",
+  "version": "0.0.1",
+  "publisher": "demo",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Testing"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "extensionDependencies": [
+    "github.copilot-chat"
+  ],
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "zephyr-agent.zephyr",
+        "fullName": "Zephyr Scale Agent",
+        "name": "zephyr",
+        "description": "Manage Zephyr Scale test cases",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "get",
+            "description": "Get a test case by key (e.g., PROJ-T123)"
+          },
+          {
+            "name": "create",
+            "description": "Create a new test case"
+          },
+          {
+            "name": "delete",
+            "description": "Delete a test case by key"
+          },
+          {
+            "name": "bdd",
+            "description": "Update test case with BDD/Gherkin script"
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Zephyr Agent",
+      "properties": {
+        "zephyrAgent.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "Your Zephyr Scale API token for authentication"
+        },
+        "zephyrAgent.projectKey": {
+          "type": "string",
+          "default": "",
+          "description": "Default project key for creating test cases (e.g., MYPROJ)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.3.0"
+  }
+}
